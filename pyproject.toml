@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "depthdistviz"
+version = "0.1.0"
+description = "Depth-based visualizations for Euclidean and object-valued data."
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [
+    { name = "Sunny Lee" },
+]
+dependencies = [
+    "geomstats",
+    "matplotlib",
+    "networkx",
+    "numpy",
+    "scipy",
+]
+
+[project.optional-dependencies]
+research = [
+    "pandas",
+    "scikit-fda",
+    "scikit-learn",
+]
+images = [
+    "pillow",
+    "torch",
+    "torchvision",
+    "tqdm",
+]
+dev = [
+    "build",
+    "ipykernel",
+    "pytest",
+    "pytest-cov",
+]
+
+[project.urls]
+Repository = "https://github.com/sunnyhh/depthdistviz"
+Issues = "https://github.com/sunnyhh/depthdistviz/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
