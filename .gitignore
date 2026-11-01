@@ -50,3 +50,10 @@ htmlcov/
 *.log
 *.tmp
 *.temp
+
+# Downloaded dataset cache
+/exploration/Data/sklearn_data/
+
+# Generated Quarto HTML and supporting assets
+/exploration/anchor_budget_problem.html
+/exploration/anchor_budget_problem_files/

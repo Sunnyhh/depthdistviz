@@ -1,4 +1,5 @@
-"""Distance functions and matrix helpers for object-valued data.
+"""
+Distance functions and matrix helpers for object-valued data.
 
 A distance metric is any callable with the signature
 ``metric(x, y) -> nonnegative float``. Custom metrics can be used without
@@ -72,6 +73,7 @@ def _unit_hypersphere(ambient_dimension):
     return Hypersphere(dim=ambient_dimension - 1)
 
 
+# Euclidean distance
 def euclidean_distance(x, y):
     """Return the Euclidean distance between equally shaped numeric objects."""
     x_array, y_array = _numeric_arrays(x, y, name="euclidean_distance")
@@ -80,6 +82,7 @@ def euclidean_distance(x, y):
     )
 
 
+# Lp distance
 def lp_distance(x, y, *, p=2.0):
     """Return the discrete L-p distance between numeric objects.
 
@@ -114,6 +117,7 @@ def lp_distance(x, y, *, p=2.0):
     )
 
 
+# Full procrustes distance
 def full_procrustes_distance(shape_x, shape_y):
     """Return the full Procrustes distance between two planar landmark shapes.
 
@@ -155,6 +159,7 @@ def full_procrustes_distance(shape_x, shape_y):
     return float(np.sqrt(squared_distance))
 
 
+# Geodesic distance
 def spherical_geodesic_distance(x, y, *, radius=1.0):
     """Return the great-circle distance between two nonzero vectors.
 
@@ -192,6 +197,7 @@ def spherical_geodesic_distance(x, y, *, radius=1.0):
     return float(radius * angle)
 
 
+# Validates the output of a distance metric
 def _distance_value(metric, x, y, *, row, column):
     """Evaluate and validate one scalar distance value."""
     try:

@@ -18,6 +18,7 @@ def validate_depth(depth, n_objects=None):
 
 
 def depth_radii(depth, radius_scale=0.35, decimals=4):
+    """Map depths linearly to radii, reserving an inner ring for tied maxima."""
     rounded = np.round(depth, decimals)
     levels, counts = np.unique(rounded, return_counts=True)
 
@@ -29,18 +30,9 @@ def depth_radii(depth, radius_scale=0.35, decimals=4):
         radii = {level: radius_scale for level in levels}
 
     elif counts[-1] == 1:
-        second_highest = levels[-2]
-        denominator = max(second_highest - minimum, 1e-12)
-
+        # A unique maximum is centered; all depths use the full observed range.
         radii = {
-            level: (
-                0.0
-                if level == maximum
-                else minimum_radius
-                + (radius_scale - minimum_radius)
-                * (second_highest - level)
-                / denominator
-            )
+            level: radius_scale * (maximum - level) / (maximum - minimum)
             for level in levels
         }
 
