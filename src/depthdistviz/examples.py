@@ -20,6 +20,7 @@ fig, axes = depth_based_distribution_plot(
     object_type="euclidean_2d",
     cmap="Blues",
     figsize=(12, 7),
+    fontsize=16,
 )
 
 

@@ -1,5 +1,6 @@
 import matplotlib.pyplot as plt
 from matplotlib.colors import ListedColormap, Normalize
+from matplotlib.text import Text
 import numpy as np
 
 from .layout import (
@@ -25,7 +26,19 @@ def depth_based_distribution_plot(
     radius_scale=0.35,
     rng_seed=0,
     figsize=(16, 9),
+    fontsize=14,
 ):
+    """Plot depth and object views with a common text size in points.
+
+    ``fontsize`` controls titles, axis labels, major and minor tick labels,
+    colorbar text, legends, and annotations across all panels, including
+    custom renderers. It must be a positive finite number (default: 14).
+    Matplotlib's global font settings are not changed.
+    """
+    fontsize = float(fontsize)
+    if not np.isfinite(fontsize) or fontsize <= 0:
+        raise ValueError("fontsize must be a positive finite number.")
+
     n_objects = None if objects is None else len(objects)
     depth = validate_depth(depth, n_objects)
 
@@ -79,7 +92,17 @@ def depth_based_distribution_plot(
             )
         )
 
+    _set_figure_fontsize(fig, fontsize)
     return fig, axes
+
+
+def _set_figure_fontsize(fig, fontsize):
+    """Apply font sizing after all built-in and custom panels are rendered."""
+    for ax in fig.axes:
+        # Also sets defaults for tick labels created on a later draw or zoom.
+        ax.tick_params(axis="both", which="both", labelsize=fontsize)
+    for text in fig.findobj(match=Text):
+        text.set_fontsize(fontsize)
 
 
 def _shifted_colormap(cmap="Blues", shift=0.25):

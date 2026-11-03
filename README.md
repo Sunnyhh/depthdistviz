@@ -56,3 +56,21 @@ The package is composed of
 
 ## Visualization
 
+Use `fontsize=` to set figure text size in points. The default is 14;
+for manuscript figures, start with 16 and check readability at the final
+printed size.
+
+```python
+from depthdistviz.visualization import depth_based_distribution_plot
+
+fig, axes = depth_based_distribution_plot(
+    depth,
+    objects=objects,
+    object_type="euclidean_2d",
+    fontsize=16,
+)
+```
+
+The setting applies to all panel titles, axis labels, tick labels, colorbar
+text, legends, and annotations, including those drawn by custom renderers.
+It affects only the returned figure, without changing global Matplotlib settings.
