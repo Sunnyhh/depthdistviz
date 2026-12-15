@@ -14,9 +14,9 @@ import numpy as np
 
 
 def pair_counts(dist):
-    """Integer empirical masses for each query and each unordered pair."""
-    n = len(dist)
-    i, j = np.triu_indices(n, 1)
+    """Integer masses for all n queries, using only the supplied anchor columns."""
+    n, p = dist.shape
+    i, j = np.triu_indices(p, 1)
     left = dist[:, i] <= dist[:, j]
     right = dist[:, i] >= dist[:, j]
     return np.minimum(np.where(left, left.sum(0), n),
@@ -58,8 +58,8 @@ def miss_bounds(m, w, n, k):
     return np.clip(lower, 0, 1), np.clip(upper, 0, 1)
 
 
-def estimate(m, w, n, k):
-    """Return per-query mean gaps. Input is a pair of full count profiles."""
+def miss_estimates(m, w, n, k):
+    """Return bounds and model probabilities at the supplied thresholds."""
     if not 2 <= k <= n:
         raise ValueError("Require 2 <= k <= n")
     mu, nu = moments(m, w, n, k)
@@ -82,9 +82,14 @@ def estimate(m, w, n, k):
     null = np.ones(total + 1)
     idx = np.arange(total)
     null[1:] = np.cumprod(np.maximum(0, 1 - draws / (total - idx)))
+    return lo, null[m], pred, hi
+
+
+def estimate(m, w, n, k):
+    """Return per-query mean gaps. Input is a pair of full count profiles."""
     # m=0 corresponds to thresholds BELOW the all-pairs depth.
     return np.stack([np.where(m > 0, a, 0).mean(axis=1)
-                     for a in (lo, null[m], pred, hi)], axis=1)
+                     for a in miss_estimates(m, w, n, k)], axis=1)
 
 
 def exact_check():

@@ -38,6 +38,17 @@ htmlcov/
 .vscode/
 *.swp
 *.swo
+/.claude/settings.local.json
+
+# Personal background reading, research notes and planning documents
+/MATH_BACKGROUND.md
+/RESEARCH_NOTES*.md
+/exploration/research_notes*.md
+*_plan.md
+*_planning.md
+/planning/
+/exploration/planning/
+/private-notes/
 
 # Large downloaded datasets (retain data/*.csv as package examples)
 /data/oxford-iiit-pet/
